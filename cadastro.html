@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sistema de Cadastro</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4facfe;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4facfe;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #00c6ff;
+    }
+
+    #mensagem {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 15px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      background: #f1f1f1;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Sistema de Cadastro</h2>
+
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="text" id="email" placeholder="Email">
+  <input type="password" id="senha" placeholder="Senha">
+
+  <button onclick="cadastrar()">Cadastrar</button>
+
+  <p id="mensagem"></p>
+
+  <ul id="listaUsuarios"></ul>
+</div>
+
+<script>
+let usuarios = [];
+
+function cadastrar() {
+  let nome = document.getElementById("nome").value;
+  let email = document.getElementById("email").value;
+  let senha = document.getElementById("senha").value;
+
+  if (nome === "") {
+    mostrarMensagem("Digite seu nome");
+    return;
+  }
+
+  if (!email.includes("@")) {
+    mostrarMensagem("Email inválido");
+    return;
+  }
+
+  if (senha.length < 8) {
+    mostrarMensagem("Senha fraca (mínimo 8 caracteres)");
+    return;
+  }
+
+  let usuario = { nome, email };
+
+  usuarios.push(usuario);
+
+  atualizarLista();
+
+  mostrarMensagem("Cadastro realizado com sucesso, " + nome + "!");
+
+  limparCampos();
+}
+
+function atualizarLista() {
+  let lista = document.getElementById("listaUsuarios");
+  lista.innerHTML = "";
+
+  usuarios.forEach(function(u) {
+    let item = document.createElement("li");
+    item.innerText = u.nome + " - " + u.email;
+    lista.appendChild(item);
+  });
+}
+
+function mostrarMensagem(msg) {
+  document.getElementById("mensagem").innerText = msg;
+}
+
+function limparCampos() {
+  document.getElementById("nome").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("senha").value = "";
+}
+</script>
+
+</body>
+</html>
